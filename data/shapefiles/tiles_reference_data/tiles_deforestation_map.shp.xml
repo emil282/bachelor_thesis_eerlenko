@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="de"><Esri><CreaDate>20250923</CreaDate><CreaTime>02100400</CreaTime><ArcGISFormat>1.0</ArcGISFormat><SyncOnce>TRUE</SyncOnce><DataProperties><lineage><Process ToolSource="c:\program files\arcgis\pro\Resources\ArcToolbox\Toolboxes\Data Management Tools.tbx\UpdateSchema" Date="20250923" Time="021004">UpdateSchema "CIMDATA=&lt;CIMStandardDataConnection xsi:type='typens:CIMStandardDataConnection' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:typens='http://www.esri.com/schemas/ArcGIS/3.3.0'&gt;&lt;WorkspaceConnectionString&gt;DATABASE=C:\emil_dateien\Studium\8_Semester\working_with_clay\data\shapefiles\Kacheln_Untersuchungsgebiet&lt;/WorkspaceConnectionString&gt;&lt;WorkspaceFactory&gt;Shapefile&lt;/WorkspaceFactory&gt;&lt;Dataset&gt;tiles_deforestation_map.shp&lt;/Dataset&gt;&lt;DatasetType&gt;esriDTFeatureClass&lt;/DatasetType&gt;&lt;/CIMStandardDataConnection&gt;" &lt;operationSequence&gt;&lt;workflow&gt;&lt;AddField&gt;&lt;field_name&gt;Split&lt;/field_name&gt;&lt;field_type&gt;TEXT&lt;/field_type&gt;&lt;field_length&gt;255&lt;/field_length&gt;&lt;field_is_nullable&gt;False&lt;/field_is_nullable&gt;&lt;field_is_required&gt;False&lt;/field_is_required&gt;&lt;/AddField&gt;&lt;/workflow&gt;&lt;/operationSequence&gt;</Process><Process ToolSource="c:\program files\arcgis\pro\Resources\ArcToolbox\toolboxes\Data Management Tools.tbx\CalculateField" Date="20250923" Time="021219">CalculateField tiles_deforestation_map Split split_id(!tile_id!)
+ Python "bad_ids = ["00002","00003","00004","00005","00006","00007","00008","00009","00010","00011",
+           "00012","00013","00014","00015","00016","00017","00018","00019","00020","00021",
+           "00022","00023","00024","00025","00026","00027","00028","00029","00037","00298"]
+
+def split_id(tile_id):
+    if tile_id in bad_ids:
+        return "Bad"
+    elif int(tile_id) &lt; 927:
+        return "Train"
+    else:
+        return "Valid"
+" Text NO_ENFORCE_DOMAINS</Process></lineage></DataProperties></Esri></metadata>
